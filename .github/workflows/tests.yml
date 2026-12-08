@@ -14,14 +14,5 @@ jobs:
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@v7
-      - name: 'Cache: .baun/dotnet, ~/.nuget/packages'
-        uses: actions/cache@v6
-        with:
-          path: |
-            .baun/dotnet
-            ~/.nuget/packages
-          key: ${{ runner.os }}-${{ hashFiles('**/global.json', '**/*.csproj', '**/Directory.Packages.props') }}
       - name: 'Run: Test'
         run: ./build.sh Test
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
