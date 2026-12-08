@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 jobs:
-  ubuntu-latest:
-    name: ubuntu-latest
+  publish:
+    name: Publish
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

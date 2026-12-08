@@ -6,8 +6,8 @@ on:
       - main
 
 jobs:
-  ubuntu-latest:
-    name: ubuntu-latest
+  test:
+    name: Test
     runs-on: ubuntu-latest
     concurrency:
       group: ${{ github.workflow }} @ ${{ github.event.pull_request.head.label || github.head_ref || github.run_id }}
