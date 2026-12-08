@@ -85,10 +85,13 @@ namespace ColorBindings
         protected override void SetColor()
         {
 #if UNITY_EDITOR
-            Undo.RecordObject(button, nameof(Button));
-            Undo.RecordObject(button.targetGraphic, nameof(Button));
-            PrefabUtility.RecordPrefabInstancePropertyModifications(button);
-            PrefabUtility.RecordPrefabInstancePropertyModifications(button.targetGraphic);
+            if (!Application.isPlaying)
+            {
+                Undo.RecordObject(button, nameof(Button));
+                Undo.RecordObject(button.targetGraphic, nameof(Button));
+                PrefabUtility.RecordPrefabInstancePropertyModifications(button);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(button.targetGraphic);
+            }
 #endif
 
             ColorBlock buttonColors = button.colors;

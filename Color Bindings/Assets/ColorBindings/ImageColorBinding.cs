@@ -34,8 +34,11 @@ namespace ColorBindings
         protected override void SetColor()
         {
 #if UNITY_EDITOR
-            Undo.RecordObject(image, nameof(Image));
-            PrefabUtility.RecordPrefabInstancePropertyModifications(image);
+            if (!Application.isPlaying)
+            {
+                Undo.RecordObject(image, nameof(Image));
+                PrefabUtility.RecordPrefabInstancePropertyModifications(image);
+            }
 #endif
 
             image.color = GetColor(color, overrideAlpha, alpha);

@@ -34,8 +34,11 @@ namespace ColorBindings
         protected override void SetColor()
         {
 #if UNITY_EDITOR
-            Undo.RecordObject(text, nameof(TextMeshProUGUI));
-            PrefabUtility.RecordPrefabInstancePropertyModifications(text);
+            if (!Application.isPlaying)
+            {
+                Undo.RecordObject(text, nameof(TextMeshProUGUI));
+                PrefabUtility.RecordPrefabInstancePropertyModifications(text);
+            }
 #endif
 
             text.color = GetColor(color, overrideAlpha, alpha);
